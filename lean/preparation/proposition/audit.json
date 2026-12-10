@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one is included and selects the odd branch. The premise excludes length zero.",
+      "clause": "positive-length",
+      "conclusion": "Each admissible length has one dimension equality with a right side selected by parity.",
+      "definitions": "The length counts tensor factors and word positions in Eq. (2.1).",
+      "dependencies": "The natural-number binder and order predicate express the positive site count in the periodic tensor model.",
+      "hypotheses": "Positivity is the sole length hypothesis. Both matrix dimensions are fixed to two.",
+      "nonvacuity": "Length one satisfies the premise and the two zero matrices are an admissible input.",
+      "quantifiers": "The equality is required for every natural length at least one.",
+      "scope_and_credit": "This is the positive-length reading of Conjecture 3.8 by De Lazzari, Motwani, and Seynnaeve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one, the two coordinates are the traces of the two individual input matrices.",
+      "clause": "ordered-trace-coordinates",
+      "conclusion": "A coordinate is the trace of the product obtained by traversing the word in its given order.",
+      "definitions": "Fin 2 selects a letter and Fin d indexes the ordered word positions. Each letter names a complex square matrix of size two.",
+      "dependencies": "The tensor basis is indexed by words. List.ofFn enumerates their positions in order before taking the product.",
+      "hypotheses": "The full matrix space admits zero, singular, and noncommuting pairs. Both dimensions equal two.",
+      "nonvacuity": "There are two letters at every position and a pair of complex matrices exists at each admissible length.",
+      "quantifiers": "At a fixed length, the map accepts every matrix pair and has a coordinate for each binary word.",
+      "scope_and_credit": "Definition 2.1 and Eq. (2.1) of the original paper give this parametrization at m=n=2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusions also apply at the smallest admissible length and to tensors from singular matrix inputs.",
+      "clause": "image-and-complex-span",
+      "conclusion": "The image is contained in its closure, and the span of the image contains the closure. The two spans coincide.",
+      "definitions": "The paper uses the Zariski closure to define the variety and takes its linear span over the complex field.",
+      "dependencies": "A finite-dimensional linear subspace is the common zero set of the linear forms in its annihilator.",
+      "hypotheses": "The ambient tensor space is finite dimensional, so every complex linear subspace is Zariski closed.",
+      "nonvacuity": "The zero pair gives the zero tensor and the identity pair gives a nonzero tensor at each positive length.",
+      "quantifiers": "The span is formed independently at every positive length from the full image of the matrix-pair map.",
+      "scope_and_credit": "Page 2 of the original paper explicitly identifies the spans of the parametrized image and its Zariski closure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the dimension is two and the odd branch gives 384 divided by 192, also two.",
+      "clause": "rational-dimension",
+      "conclusion": "The rational cast preserves the dimension value and both quotients are ordinary rational divisions.",
+      "definitions": "Module.finrank gives the complex vector-space dimension as a natural number. Its cast lies in the rationals.",
+      "dependencies": "The tensor-coordinate isomorphism preserves complex dimension and the natural-number embedding into the rationals is injective.",
+      "hypotheses": "There are finitely many words of the chosen length, so their coordinate space and its subspaces are finite dimensional.",
+      "nonvacuity": "At length one the trace map attains any pair of complex values by choosing diagonal matrices with those traces.",
+      "quantifiers": "At every positive length the equality compares the complex span dimension to a rational number.",
+      "scope_and_credit": "Conjecture 3.8 asks for the complex linear-span dimension. The target encodes its numerical equality in the rationals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length two satisfies the branch conditions and the even formula then evaluates to three.",
+      "clause": "even-dimension",
+      "conclusion": "The even numerator is d to the fourth minus four times d squared plus 192 times d plus 192, divided by 192.",
+      "definitions": "Even d selects the first expression and its polynomial and division are evaluated over the rationals.",
+      "dependencies": "The preceding target line casts the complex span dimension into the rationals before comparison.",
+      "hypotheses": "Positivity comes from the outer implication, and the first branch assumes evenness.",
+      "nonvacuity": "Length two supplies an admissible even case with a nonempty matrix-pair parameter space.",
+      "quantifiers": "The first branch applies to every positive even length, starting with length two.",
+      "scope_and_credit": "The even branch matches the first row of the displayed formula in Conjecture 3.8 on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one satisfies the branch conditions and the odd formula then evaluates to two.",
+      "clause": "odd-dimension",
+      "conclusion": "The odd numerator is d to the fourth minus ten times d squared plus 192 times d plus 201, divided by 192.",
+      "definitions": "For natural lengths the else branch of Even d is oddness, and the expression is evaluated over the rationals.",
+      "dependencies": "Every natural length has one of the two parities, so the branches cover every admissible length.",
+      "hypotheses": "Positivity comes from the outer implication, and oddness follows when the evenness test is false.",
+      "nonvacuity": "Length one supplies an admissible odd case with a nonempty matrix-pair parameter space.",
+      "quantifiers": "The second branch applies to every positive odd length, starting with length one.",
+      "scope_and_credit": "The odd branch matches the second row of the displayed formula in Conjecture 3.8 on page 9.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "caa6b7e4a2690f775444170654d9c77c901a26c508ef096083a1292c67c82739",
+  "repository": "lean4human/L4H-20261210-191257-4748-DLMUniformMPSConjecture38",
+  "reviewer_operation": "site-review-OL0_Xqw_5JqgeQi0QZDfZMI-ZZXnT4NdEgx72jwhHdc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target cover all of Conjecture 3.8 as separately stated on page 9. Definition 2.1 and Eq. (2.1) give unrestricted matrix parameters and ordered trace coordinates in the standard tensor basis. Page 2 identifies the image and closure spans. At every positive length the target compares the complex span dimension with both exact parity formulas after casting the dimension to the rationals. The paper presents Conjecture 3.7 as sufficient for the total dimension and gives Conjecture 3.8 its own equality.",
+  "source_digest": "23c75ec725fa76ba26393939327530acf4e549da49a5fd54664ae14421930145",
+  "target_id": "proposition"
+}

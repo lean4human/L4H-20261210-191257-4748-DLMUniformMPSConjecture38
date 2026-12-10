@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $d$, let $A_0$ and $A_1$ range over all complex $2\\times2$ matrices.",
+      "id": "positive-length",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 1 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $d$, let $A_0$ and $A_1$ range over all complex $2\\times2$ matrices. In the standard tensor basis of $(\\mathbb{C}^2)^{\\otimes d}$, define $\\phi_d(A_0,A_1)$ by\n\n$$\n\\phi_d(A_0,A_1)_{(i_1,\\ldots,i_d)}\n=\\operatorname{tr}(A_{i_1}\\cdots A_{i_d}),\n\\qquad (i_1,\\ldots,i_d)\\in\\{0,1\\}^d.\n$$",
+      "id": "ordered-trace-coordinates",
+      "lean_fragment": "noncomputable def binaryUniformMPSTrace (d : ℕ)\n    (A : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ) (w : Fin d → Fin 2) : ℂ :=\n  ((List.ofFn fun k => A (w k)).prod).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathrm{uMPS}(2,2,d)$ be the Zariski closure of the image of $\\phi_d$, and set $S_d=\\operatorname{span}_{\\mathbb{C}}\\mathrm{uMPS}(2,2,d)$.",
+      "id": "image-and-complex-span",
+      "lean_fragment": "    (Module.finrank ℂ (Submodule.span ℂ (Set.range (binaryUniformMPSTrace d))) : ℚ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bond and physical dimensions both equal $2$. The image of $\\phi_d$ and its Zariski closure have the same complex linear span because a linear subspace of the tensor space is Zariski closed. The Lean target uses the image and reads the dimension equality in $\\mathbb{Q}$.",
+      "id": "rational-dimension",
+      "lean_fragment": "    (Module.finrank ℂ (Submodule.span ℂ (Set.range (binaryUniformMPSTrace d))) : ℚ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dfrac{d^4-4d^2+192d+192}{192}, & d \\text{ even},\\\\[4pt]",
+      "id": "even-dimension",
+      "lean_fragment": "      if Even d then ((d : ℚ) ^ 4 - 4 * d ^ 2 + 192 * d + 192) / 192",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dfrac{d^4-10d^2+192d+201}{192}, & d \\text{ odd}.",
+      "id": "odd-dimension",
+      "lean_fragment": "      else ((d : ℚ) ^ 4 - 10 * d ^ 2 + 192 * d + 201) / 192",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d496d1382332c29f88bcf2d20c522fd8a4eb3719",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the exact complex linear-span dimension in both parity cases. The parametrized image and its Zariski closure have the same span.",
+      "credit": "Claudia De Lazzari, Harshit J. Motwani, and Tim Seynnaeve posed Conjecture 3.8 in SIGMA 18 (2022), 099. The fixed Trureturing declaration UniformMPSTwoByTwoLinearSpan.result provides the later formal proof.",
+      "motivation": "At each positive length, the dimension counts the independent ordered trace coordinates of binary bond-two uniform matrix product tensors.",
+      "statement": "For each positive integer $d$, let $A_0$ and $A_1$ range over all complex $2\\times2$ matrices. In the standard tensor basis of $(\\mathbb{C}^2)^{\\otimes d}$, define $\\phi_d(A_0,A_1)$ by\n\n$$\n\\phi_d(A_0,A_1)_{(i_1,\\ldots,i_d)}\n=\\operatorname{tr}(A_{i_1}\\cdots A_{i_d}),\n\\qquad (i_1,\\ldots,i_d)\\in\\{0,1\\}^d.\n$$\n\nLet $\\mathrm{uMPS}(2,2,d)$ be the Zariski closure of the image of $\\phi_d$, and set $S_d=\\operatorname{span}_{\\mathbb{C}}\\mathrm{uMPS}(2,2,d)$. Establish the following equality for every $d\\ge 1$.\n\n$$\n\\dim_{\\mathbb{C}} S_d =\n\\begin{cases}\n\\dfrac{d^4-4d^2+192d+192}{192}, & d \\text{ even},\\\\[4pt]\n\\dfrac{d^4-10d^2+192d+201}{192}, & d \\text{ odd}.\n\\end{cases}\n$$",
+      "title": "De Lazzari–Motwani–Seynnaeve Conjecture 3.8 on the span of binary bond-two uniform matrix product states"
+    },
+    "zh": {
+      "contribution": "冻结命题给出奇偶两种长度下的精确复线性张成维数。参数化像及其 Zariski 闭包具有相同的线性张成。",
+      "credit": "Claudia De Lazzari、Harshit J. Motwani 和 Tim Seynnaeve 在 2022 年的 SIGMA 论文中提出猜想 3.8。后续形式化证明见 Trureturing 的固定声明 UniformMPSTwoByTwoLinearSpan.result。",
+      "motivation": "对每个正长度，线性张成的维数给出键维数和物理维数均为二的均匀矩阵乘积张量中线性独立的有序迹坐标数。",
+      "statement": "对每个正整数 $d$，让 $A_0$ 和 $A_1$ 遍历所有复 $2\\times2$ 矩阵。在 $(\\mathbb{C}^2)^{\\otimes d}$ 的标准张量基下，按下式定义 $\\phi_d(A_0,A_1)$。\n\n$$\n\\phi_d(A_0,A_1)_{(i_1,\\ldots,i_d)}\n=\\operatorname{tr}(A_{i_1}\\cdots A_{i_d}),\n\\qquad (i_1,\\ldots,i_d)\\in\\{0,1\\}^d.\n$$\n\n记 $\\mathrm{uMPS}(2,2,d)$ 为 $\\phi_d$ 的像的 Zariski 闭包，并令 $S_d=\\operatorname{span}_{\\mathbb{C}}\\mathrm{uMPS}(2,2,d)$。证明对每个 $d\\ge 1$ 均有下式。\n\n$$\n\\dim_{\\mathbb{C}} S_d =\n\\begin{cases}\n\\dfrac{d^4-4d^2+192d+192}{192}, & d\\text{ 为偶数},\\\\[4pt]\n\\dfrac{d^4-10d^2+192d+201}{192}, & d\\text{ 为奇数}.\n\\end{cases}\n$$",
+      "title": "De Lazzari–Motwani–Seynnaeve 关于物理维数与键维数均为二的均匀矩阵乘积态线性张成维数的猜想 3.8"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191257-4748-DLMUniformMPSConjecture38",
+  "review_scope": {
+    "boundary_cases": "Length one is included and length zero is excluded. The formulas give dimension two and three at the smallest odd and even lengths respectively.",
+    "correspondence": {
+      "conclusion": "The complex span dimension equals the stated rational quartic expression in each parity branch, with denominator 192.",
+      "correspondence": "The finite indices encode every word and both matrix indices. List.ofFn supplies word order, Set.range supplies the image, and Module.finrank gives the dimension of its complex span.",
+      "definitions": "Definition 2.1 and Eq. (2.1) give the ordered traces in standard tensor coordinates. Page 2 identifies the spans of the image and its Zariski closure.",
+      "hypotheses": "The length is any positive integer, both dimensions equal two, and the matrix pair ranges over the full complex matrix space.",
+      "reviewer": "site-review-OL0_Xqw_5JqgeQi0QZDfZMI-ZZXnT4NdEgx72jwhHdc",
+      "scope": "The paper states Conjecture 3.8 with its own number and total-dimension formula. It presents Conjecture 3.7 on individual weight-space dimensions as sufficient for Conjecture 3.8.",
+      "source_statement": "Conjecture 3.8 in Section 3.2 on page 9 asks for the exact total dimension of the complex span of binary bond-two uniform matrix product states at positive lengths."
+    },
+    "dependencies": "The source uses the standard tensor basis and Zariski closedness of linear subspaces. The target uses Mathlib matrix trace, sets, complex submodule span, finrank, natural parity, and rational arithmetic.",
+    "domains": "Complex two-by-two matrix pairs parametrize the tensors. Positive natural lengths index their word spaces. The cast on complex dimension places the equality in the rationals.",
+    "nonvacuity": "The length premise is satisfiable and the matrix parameter space contains both the zero pair and the identity pair at every admissible length.",
+    "preparer": "site-publication-d496d1382332c29f88bcf2d20c522fd8a4eb3719",
+    "reviewer": "site-review-OL0_Xqw_5JqgeQi0QZDfZMI-ZZXnT4NdEgx72jwhHdc",
+    "source_sha256": "23c75ec725fa76ba26393939327530acf4e549da49a5fd54664ae14421930145",
+    "target_digest": "c4b9989414f3d0601eb26569994aa0021350fcccefa2710bf66427d112a1daa0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claudia De Lazzari",
+      "Harshit J. Motwani",
+      "Tim Seynnaeve"
+    ],
+    "locator": "arXiv:2204.10363v3, §3.2, Conjecture 3.8, p. 9. Definition 2.1 and Eq. (2.1) are on p. 3. The closure and span agree as explained on p. 2.",
+    "path": "README.md",
+    "prior_credit": "De Lazzari, Motwani, and Seynnaeve state the total-dimension formula as a consequence of Conjecture 3.7. They report dimensions for lengths 8 through 20 in Table 1 and prove an upper bound for bond and physical dimensions both equal to two in Theorem 4.8.",
+    "revision": "d496d1382332c29f88bcf2d20c522fd8a4eb3719",
+    "sha256": "23c75ec725fa76ba26393939327530acf4e549da49a5fd54664ae14421930145"
+  },
+  "source_digest": "23c75ec725fa76ba26393939327530acf4e549da49a5fd54664ae14421930145",
+  "sources": {
+    "README.md": {
+      "sha256": "23c75ec725fa76ba26393939327530acf4e549da49a5fd54664ae14421930145"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix\n\n/-- The trace coefficient of a length-d binary word, with factors in word order. -/\nnoncomputable def binaryUniformMPSTrace (d : ℕ)\n    (A : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ) (w : Fin d → Fin 2) : ℂ :=\n  ((List.ofFn fun k => A (w k)).prod).trace\n\n/-- De Lazzari–Motwani–Seynnaeve, Conjecture 3.8 for positive lengths. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 1 ≤ d →\n    (Module.finrank ℂ (Submodule.span ℂ (Set.range (binaryUniformMPSTrace d))) : ℚ) =\n      if Even d then ((d : ℚ) ^ 4 - 4 * d ^ 2 + 192 * d + 192) / 192\n      else ((d : ℚ) ^ 4 - 10 * d ^ 2 + 192 * d + 201) / 192\n",
+    "state": "preparing",
+    "target_digest": "c4b9989414f3d0601eb26569994aa0021350fcccefa2710bf66427d112a1daa0"
+  },
+  "target_id": "proposition"
+}
