@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191257-4748-DLMUniformMPSConjecture38",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $d$, let $A_0$ and $A_1$ range over all complex $2\\times2$ matrices. In the standard tensor basis of $(\\mathbb{C}^2)^{\\otimes d}$, define $\\phi_d(A_0,A_1)$ by\n\n$$\n\\phi_d(A_0,A_1)_{(i_1,\\ldots,i_d)}\n=\\operatorname{tr}(A_{i_1}\\cdots A_{i_d}),\n\\qquad (i_1,\\ldots,i_d)\\in\\{0,1\\}^d.\n$$\n\nLet $\\mathrm{uMPS}(2,2,d)$ be the Zariski closure of the image of $\\phi_d$, and set $S_d=\\operatorname{span}_{\\mathbb{C}}\\mathrm{uMPS}(2,2,d)$. Establish the following equality for every $d\\ge 1$.\n\n$$\n\\dim_{\\mathbb{C}} S_d =\n\\begin{cases}\n\\dfrac{d^4-4d^2+192d+192}{192}, & d \\text{ even},\\\\[4pt]\n\\dfrac{d^4-10d^2+192d+201}{192}, & d \\text{ odd}.\n\\end{cases}\n$$",
+          "title": "De Lazzari–Motwani–Seynnaeve Conjecture 3.8 on the span of binary bond-two uniform matrix product states",
+          "value": "The formula counts the independent trace coordinates of unnormalized periodic uniform matrix product tensors at every positive length in the binary bond-two case. It also gives the codimension of their span in the full tensor space."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，让 $A_0$ 和 $A_1$ 遍历所有复 $2\\times2$ 矩阵。在 $(\\mathbb{C}^2)^{\\otimes d}$ 的标准张量基下，按下式定义 $\\phi_d(A_0,A_1)$。\n\n$$\n\\phi_d(A_0,A_1)_{(i_1,\\ldots,i_d)}\n=\\operatorname{tr}(A_{i_1}\\cdots A_{i_d}),\n\\qquad (i_1,\\ldots,i_d)\\in\\{0,1\\}^d.\n$$\n\n记 $\\mathrm{uMPS}(2,2,d)$ 为 $\\phi_d$ 的像的 Zariski 闭包，并令 $S_d=\\operatorname{span}_{\\mathbb{C}}\\mathrm{uMPS}(2,2,d)$。证明对每个 $d\\ge 1$ 均有下式。\n\n$$\n\\dim_{\\mathbb{C}} S_d =\n\\begin{cases}\n\\dfrac{d^4-4d^2+192d+192}{192}, & d\\text{ 为偶数},\\\\[4pt]\n\\dfrac{d^4-10d^2+192d+201}{192}, & d\\text{ 为奇数}.\n\\end{cases}\n$$",
+          "title": "De Lazzari–Motwani–Seynnaeve 关于物理维数与键维数均为二的均匀矩阵乘积态线性张成维数的猜想 3.8",
+          "value": "该公式给出物理维数与键维数均为二时，每个正长度的未归一化周期均匀矩阵乘积张量具有多少个线性独立的迹坐标，也确定了其线性张成在全张量空间中的余维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Claudia De Lazzari",
+          "Harshit J. Motwani",
+          "Tim Seynnaeve"
+        ],
+        "locator": "arXiv:2204.10363v3, §3.2, Conjecture 3.8, p. 9. Definition 2.1 and Eq. (2.1) are on p. 3. The closure and span agree as explained on p. 2.",
+        "path": "README.md",
+        "prior_credit": "De Lazzari, Motwani, and Seynnaeve state the total-dimension formula as a consequence of Conjecture 3.7. They report dimensions for lengths 8 through 20 in Table 1 and prove an upper bound for bond and physical dimensions both equal to two in Theorem 4.8.",
+        "revision": "d496d1382332c29f88bcf2d20c522fd8a4eb3719",
+        "sha256": "23c75ec725fa76ba26393939327530acf4e549da49a5fd54664ae14421930145"
+      },
+      "state": "preparing",
+      "target_digest": "c4b9989414f3d0601eb26569994aa0021350fcccefa2710bf66427d112a1daa0"
+    }
+  }
 }
