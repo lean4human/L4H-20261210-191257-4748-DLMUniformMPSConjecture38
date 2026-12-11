@@ -24,6 +24,30 @@
           "value": "该公式给出物理维数与键维数均为二时，每个正长度的未归一化周期均匀矩阵乘积张量具有多少个线性独立的迹坐标，也确定了其线性张成在全张量空间中的余维数。"
         }
       },
+      "review": {
+        "boundary_cases": "Length one is included and length zero is excluded. The formulas give dimension two and three at the smallest odd and even lengths respectively.",
+        "correspondence": {
+          "conclusion": "The complex span dimension equals the stated rational quartic expression in each parity branch, with denominator 192.",
+          "correspondence": "The finite indices encode every word and both matrix indices. List.ofFn supplies word order, Set.range supplies the image, and Module.finrank gives the dimension of its complex span.",
+          "definitions": "Definition 2.1 and Eq. (2.1) give the ordered traces in standard tensor coordinates. Page 2 identifies the spans of the image and its Zariski closure.",
+          "hypotheses": "The length is any positive integer, both dimensions equal two, and the matrix pair ranges over the full complex matrix space.",
+          "reviewer": "site-review-OL0_Xqw_5JqgeQi0QZDfZMI-ZZXnT4NdEgx72jwhHdc",
+          "scope": "The paper states Conjecture 3.8 with its own number and total-dimension formula. It presents Conjecture 3.7 on individual weight-space dimensions as sufficient for Conjecture 3.8.",
+          "source_statement": "Conjecture 3.8 in Section 3.2 on page 9 asks for the exact total dimension of the complex span of binary bond-two uniform matrix product states at positive lengths."
+        },
+        "dependencies": "The source uses the standard tensor basis and Zariski closedness of linear subspaces. The target uses Mathlib matrix trace, sets, complex submodule span, finrank, natural parity, and rational arithmetic.",
+        "domains": "Complex two-by-two matrix pairs parametrize the tensors. Positive natural lengths index their word spaces. The cast on complex dimension places the equality in the rationals.",
+        "evidence": {
+          "audit_sha256": "0a61b613cbcb2c45bc1ffe117dc91617c882cecd895d834e63b9fc7609ed9103",
+          "owner_pull_request": 1,
+          "proposal_sha256": "caa6b7e4a2690f775444170654d9c77c901a26c508ef096083a1292c67c82739"
+        },
+        "nonvacuity": "The length premise is satisfiable and the matrix parameter space contains both the zero pair and the identity pair at every admissible length.",
+        "preparer": "site-publication-d496d1382332c29f88bcf2d20c522fd8a4eb3719",
+        "reviewer": "site-review-OL0_Xqw_5JqgeQi0QZDfZMI-ZZXnT4NdEgx72jwhHdc",
+        "source_sha256": "23c75ec725fa76ba26393939327530acf4e549da49a5fd54664ae14421930145",
+        "target_digest": "c4b9989414f3d0601eb26569994aa0021350fcccefa2710bf66427d112a1daa0"
+      },
       "source": {
         "authors": [
           "Claudia De Lazzari",
@@ -36,7 +60,7 @@
         "revision": "d496d1382332c29f88bcf2d20c522fd8a4eb3719",
         "sha256": "23c75ec725fa76ba26393939327530acf4e549da49a5fd54664ae14421930145"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c4b9989414f3d0601eb26569994aa0021350fcccefa2710bf66427d112a1daa0"
     }
   }
